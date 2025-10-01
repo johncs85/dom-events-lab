@@ -15,7 +15,6 @@ allNumbers.forEach((number) => {
         // console.log(event.target.innerText)
         allDisplay.push(event.target.innerText)
         display.innerText = allDisplay.join("")
-        // console.log(firstNum)
     })
 })
 
@@ -25,56 +24,48 @@ const ops = allOperators.forEach((op) => {
         const currentOp = event.target.innerText;
 
         if (currentOp !== 'C') {
-        // validate before pushing
-        if (!validateOp(currentOp)) {
-            display.innerText = "Invalid operation";
-            return;
-        }
+            // validate before pushing
+            if (!validateOp(currentOp)) {
+                display.innerText = "Invalid operation";
+                return;
+            }
 
-        allDisplay.push(currentOp);
-        display.innerText = allDisplay.join("");
-        console.log(allDisplay);
+            allDisplay.push(currentOp);
+            display.innerText = allDisplay.join("");
+            console.log(allDisplay);
         }
 
         if (currentOp === 'C') {
-        allDisplay = [];
-        display.innerText = "";
+            allDisplay = [];
+            display.innerText = "";
         }
     });
 });
 
 /*-------------------------------- Functions --------------------------------*/
-const validateOp = function(currentOp) {
-        const lastItem = allDisplay[allDisplay.length - 1]
+const validateOp = function (currentOp) {
+    const lastItem = allDisplay[allDisplay.length - 1]
 
-        // Prevent two operators in a row or operator at start
-        if (!lastItem && isNaN(currentOp)) {
-            return false
-        }
-        if (isNaN(lastItem) && isNaN(currentOp)) {
-            return false
-        }
+    // Prevent two operators in a row or operator at start
+    if (!lastItem && isNaN(currentOp)) {
+        return false
+    }
+    if (isNaN(lastItem) && isNaN(currentOp)) {
+        return false
+    }
 
-        return true
+    return true
 }
 
-const add = function(num1, num2) {
-    return num1 + num2
-}
+const add = (num1, num2) => num1 + num2
 
-const subtract =  function(num1, num2) {
-    return num1 - num2
-}
+const subtract = (num1, num2) => num1 - num2
 
-const divide =  function(num1, num2) {
-    return num1 / num2
-}
+const divide = (num1, num2) => num1 / num2
 
-const multipy =  function(num1, num2) {
-    return num1 * num2
-}
+const multipy = (num1, num2) => num1 * num2
 
-const calc = function() {
+const calc = function () {
     equals.addEventListener('click', (event) => {
         // Do calculations
         const expression = allDisplay.join("")
@@ -102,7 +93,7 @@ const calc = function() {
 
         display.innerText = result
         allDisplay = [result.toString()]
-        
+
     })
 }
 
