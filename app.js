@@ -76,7 +76,33 @@ const multipy =  function(num1, num2) {
 
 const calc = function() {
     equals.addEventListener('click', (event) => {
-        // Do calculations 
+        // Do calculations
+        const expression = allDisplay.join("")
+
+        let operator
+        if (expression.includes('+')) operator = '+'
+        else if (expression.includes('-')) operator = '-'
+        else if (expression.includes('*')) operator = '*'
+        else if (expression.includes('/')) operator = '/'
+
+        if (!operator) {
+            display.innerText = expression
+            return
+        }
+
+        const parts = expression.split(operator)
+        const num1 = parseFloat(parts[0])
+        const num2 = parseFloat(parts[1])
+
+        let result
+        if (operator === '+') result = add(num1, num2)
+        if (operator === '-') result = subtract(num1, num2)
+        if (operator === '*') result = multipy(num1, num2)
+        if (operator === '/') result = divide(num1, num2)
+
+        display.innerText = result
+        allDisplay = [result.toString()]
+        
     })
 }
 
