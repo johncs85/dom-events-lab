@@ -57,6 +57,7 @@ const validateOp = function (currentOp) {
     return true
 }
 
+
 const add = (num1, num2) => num1 + num2
 
 const subtract = (num1, num2) => num1 - num2
@@ -65,12 +66,13 @@ const divide = (num1, num2) => num1 / num2
 
 const multipy = (num1, num2) => num1 * num2
 
+
 const calc = function () {
     equals.addEventListener('click', (event) => {
         // Do calculations
         const expression = allDisplay.join("")
 
-        let operator
+        let operator;
         if (expression.includes('+')) operator = '+'
         else if (expression.includes('-')) operator = '-'
         else if (expression.includes('*')) operator = '*'
